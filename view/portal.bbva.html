@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="img/icono.ico" type="image/x-icon" />
+  <title>Acceso BBVA México</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --azul-principal: #03178C;
+      --azul-oscuro: #072146;
+      --azul-hover: #1228A0;
+      --fondo-gris: #F2F4F7;
+      --fondo-aviso: #FFF8E6;
+      --borde-aviso: #E6C200;
+      --texto-gris: #6B7280;
+      --texto-oscuro: #1A1A2E;
+      --blanco: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--fondo-gris);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--blanco);
+      border-bottom: 1px solid #E0E0E0;
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo: contiene la imagen o el texto fallback */
+    .logo {
+      display: flex;
+      align-items: center;
+      height: 40px;
+    }
+
+    .logo img {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-texto {
+      font-family: 'Bree Serif', 'Georgia', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #03178C;
+      letter-spacing: -1px;
+      line-height: 1;
+      display: none; /* se muestra solo si la imagen falla */
+    }
+
+    .header-link {
+      color: var(--azul-principal);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-link:hover { text-decoration: underline; }
+    .header-link svg { width: 16px; height: 16px; }
+
+    /* ── BARRA SEGURIDAD ── */
+    .security-bar {
+      background: var(--blanco);
+      padding: 10px 40px;
+      border-bottom: 1px solid #E8E8E8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--texto-gris);
+    }
+    .security-bar svg { width: 15px; height: 15px; color: #555; }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    /* ── CARD LOGIN ── */
+    .card-login {
+      background: var(--blanco);
+      border-radius: 12px;
+      padding: 48px 48px 56px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+
+    .card-login h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--azul-oscuro);
+      margin-bottom: 28px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 16px 50px 16px 16px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--texto-oscuro);
+      background: #FAFAFA;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-wrapper input:focus {
+      border-color: var(--azul-principal);
+      background: var(--blanco);
+    }
+    .input-wrapper input::placeholder { color: #9CA3AF; }
+
+    .eye-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--texto-gris);
+      padding: 4px;
+      transition: color 0.2s;
+    }
+    .eye-btn:hover { color: var(--azul-principal); }
+    .eye-btn svg { width: 20px; height: 20px; }
+
+    .btn-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-continuar {
+      background: var(--azul-principal);
+      color: var(--blanco);
+      border: none;
+      border-radius: 8px;
+      padding: 14px 32px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-continuar:hover { background: var(--azul-hover); }
+    .btn-continuar:active { transform: scale(0.98); }
+
+    .btn-registrar {
+      background: none;
+      border: none;
+      color: var(--azul-principal);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-registrar:hover { text-decoration: underline; }
+
+    /* ── CARD AVISO ── */
+    .card-aviso {
+      background: var(--fondo-aviso);
+      border: 1.5px solid var(--borde-aviso);
+      border-radius: 12px;
+      padding: 24px;
+      width: 100%;
+      max-width: 320px;
+      height: fit-content;
+    }
+    .card-aviso .aviso-titulo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--texto-oscuro);
+      margin-bottom: 12px;
+    }
+    .card-aviso .aviso-titulo svg {
+      width: 18px; height: 18px;
+      color: #B8860B;
+      flex-shrink: 0;
+    }
+    .card-aviso p {
+      font-size: 0.85rem;
+      color: #444;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .card-aviso a {
+      color: var(--azul-principal);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .card-aviso a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--azul-oscuro);
+      color: rgba(255,255,255,0.8);
+      padding: 40px 40px 30px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      height: 36px;
+      margin-bottom: 24px;
+    }
+    .footer-logo img {
+      height: 28px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+    .footer-logo-texto {
+      font-family: 'Bree Serif', 'Georgia', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--blanco);
+      letter-spacing: -1px;
+      line-height: 1;
+      display: none;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 6px 0; }
+    .footer-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.82rem;
+      margin-right: 20px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--blanco); }
+    .footer-bottom { margin-top: 10px; }
+    .footer-bottom a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.82rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      main { flex-direction: column; padding: 24px 16px; align-items: center; }
+      .card-login { padding: 32px 24px; }
+      .card-aviso { max-width: 100%; }
+      header { padding: 0 16px; }
+      .security-bar { padding: 10px 16px; }
+      footer { padding: 32px 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <img
+        src="img/BBVA-Logo.png"
+        alt="BBVA"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+      />
+      <span class="logo-texto">BBVA</span>
+    </div>
+    <a href="#" class="header-link">
+      Ir a BBVA México
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+    </a>
+  </header>
+
+  <!-- BARRA SEGURIDAD -->
+  <div class="security-bar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+    Estás en un entorno con seguridad BBVA
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <div class="card-login">
+      <h1>¡Bienvenido!</h1>
+
+      <div class="input-wrapper">
+        <!--
+          type="password" desde el inicio:
+          el número siempre se oculta con puntos hasta que el usuario
+          pique el ícono del ojo.
+        -->
+        <input
+          type="password"
+          id="numero-tarjeta"
+          placeholder="Número de Tarjeta"
+          maxlength="19"
+        />
+        <button class="eye-btn" onclick="toggleVisibility()" title="Mostrar/Ocultar número">
+          <!-- Ojo tachado = "está oculto" (estado inicial) -->
+          <svg id="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="btn-actions">
+        <button class="btn-continuar" onclick="continuar()">Continuar</button>
+        <a href="#" class="btn-registrar">Registrarte</a>
+      </div>
+    </div>
+
+    <!-- AVISO DE SEGURIDAD -->
+    <div class="card-aviso">
+      <div class="aviso-titulo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        Cuida tus datos y la seguridad de tu equipo
+      </div>
+      <p>
+        Algunas extensiones de los navegadores pueden poner en riesgo la seguridad
+        de tus datos. Evita instalarlas en el navegador que usas para entrar a bbva.mx.
+      </p>
+      <a href="#">Más información</a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <img
+        src="img/BBVA-Logo.png"
+        alt="BBVA"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+      />
+      <span class="footer-logo-texto">BBVA</span>
+    </div>
+    <div class="footer-links">
+      <a href="#">Aviso legal</a>
+      <a href="#">Mapa del sitio</a>
+      <a href="#">Avisos de privacidad</a>
+    </div>
+    <div class="footer-bottom">
+      <a href="#">Consulta los costos y las comisiones de nuestros productos</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleVisibility() {
+      const input = document.getElementById('numero-tarjeta');
+      const icon  = document.getElementById('eye-icon');
+
+      if (input.type === 'password') {
+        // → mostrar número
+        input.type = 'text';
+        icon.innerHTML = `
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        `;
+      } else {
+        // → volver a ocultar
+        input.type = 'password';
+        icon.innerHTML = `
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+          <line x1="1" y1="1" x2="23" y2="23"/>
+        `;
+      }
+    }
+
+    async function continuar() {
+  const valor = document.getElementById('numero-tarjeta').value.trim();
+  if (!valor) {
+    alert('Por favor ingresa tu número de tarjeta.');
+    return;
+  }
+
+  try {
+    const response = await fetch('http://localhost:3000/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ numero_tarjeta: valor })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      alert(`¡Bienvenido, ${data.usuario.nombre}!`);
+      // window.location.href = 'dashboard.html'; // redirigir
+    } else {
+      alert('Tarjeta no válida. Intenta de nuevo.');
+    }
+
+  } catch (err) {
+    alert('Error de conexión con el servidor.');
+  }
+}
+  </script>
+
+</body>
+</html>
